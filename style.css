@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  --cream: #fff3d8;
+  --paper: #e8dcb1;
+  --ink: #2f3c2c;
+  --book: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --inset: clamp(12px, 2.25vw, 34px);
+  background: #37786f;
+  color: var(--cream);
+  font-family:
+    "Avenir Next",
+    Avenir,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.pond {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  touch-action: none;
+}
+#water {
+  -webkit-touch-callout: none;
+  user-select: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.playing #water {
+  cursor: crosshair;
+}
+.hud {
+  position: absolute;
+  z-index: 2;
+  top: max(var(--inset), env(safe-area-inset-top));
+  left: max(var(--inset), env(safe-area-inset-left));
+  right: max(var(--inset), env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  user-select: none;
+}
+.field-tag {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  color: var(--ink);
+  font-family: var(--book);
+  filter: drop-shadow(1px 2px 1px #162d266b);
+}
+.field-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, #c8b986, var(--paper) 22%, #ede3c1 76%, #ded0a0);
+  clip-path: polygon(7px 1px, 62% 0, 100% 2px, calc(100% - 1px) 70%, 100% 96%, 39% 99%, 8px 100%, 0 calc(100% - 8px), 1px 9px);
+}
+.field-tag strong {
+  font: normal clamp(25px, 2.6vw, 35px)/0.98 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.caption {
+  font-size: 14px;
+  line-height: 1.15;
+  font-style: italic;
+}
+.tally {
+  gap: 3px;
+  padding: 7px 16px 9px 24px;
+  transform: rotate(-2deg);
+}
+.tally::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4b5036;
+  box-shadow: 0 0 0 1.5px #b2a16c, 0 2px 0 1px #f0e3bc;
+}
+.tally-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+}
+.record {
+  font-size: 13px;
+  color: #56513a;
+  white-space: nowrap;
+}
+.record b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.timer {
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 14px 8px;
+  transform: rotate(1.5deg);
+}
+.timer::before {
+  clip-path: polygon(0 2px, 48% 0, 100% 1px, 99% 76%, 100% 98%, 65% 96%, 37% 100%, 1px 97%);
+}
+.time-rule {
+  justify-self: stretch;
+  height: 2px;
+  background: linear-gradient(to right, #84542d var(--remaining, 100%), #bfb391 0);
+  border-radius: 35% 12% 50% 30%;
+}
+.timer strong {
+  min-width: 3.4ch;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding: max(28px, 5.5dvh) 12px 0;
+  background: radial-gradient(ellipse 53% 40% at 50% 19%, #0d3029dc, #0f322b9c 49%, transparent 100%);
+  user-select: none;
+  cursor: pointer;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px;
+}
+#skip-sketch {
+  width: clamp(132px, 15vw, 182px);
+  height: auto;
+  aspect-ratio: 188 / 49;
+  margin-bottom: 0.34em;
+}
+.last-seconds .timer strong { color: #884726; }
+.last-seconds .time-rule { background: linear-gradient(to right, #985b33 var(--remaining), #c3b58c 0); }
+h1 {
+  font:
+    400 clamp(49px, 6vw, 94px)/0.98 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.065em;
+  margin: 0;
+  text-shadow: 0 2px 1px #153e3425;
+}
+#message {
+  font: italic clamp(17px, 1.65vw, 23px)/1.4 var(--book);
+  color: var(--cream);
+  text-shadow: 0 1px 3px #173e32;
+  margin: 8px 0 12px;
+}
+button {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  min-height: 44px;
+  padding: 10px 21px;
+  font: 600 16px/1.3 var(--book);
+}
+button::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: polygon(1px 2px, 32% 0, 74% 1px, 100% 0, calc(100% - 2px) 27%, 100% 75%, calc(100% - 3px) 96%, 62% 100%, 0 96%, 2px 64%, 0 21%);
+  transform: rotate(-0.7deg);
+}
+button:hover::before,
+button:focus-visible::before {
+  background: #f6e9c1;
+}
+button:active:enabled {
+  transform: translateY(1px);
+}
+button:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+#controls {
+  margin: 10px 0 0;
+  font: 500 clamp(12px, 1vw, 14px)/1.4 "Avenir Next", system-ui, sans-serif;
+  color: #fff4d9;
+  text-shadow: 0 1px 3px #10352a, 0 0 5px #173c31;
+}
+.touch-hint {
+  display: none;
+}
+@media (pointer: coarse) {
+  .mouse-hint { display: none; }
+  .touch-hint { display: inline; }
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#debug {
+  position: absolute;
+  top: calc(max(var(--inset), env(safe-area-inset-top)) + 78px);
+  left: var(--inset);
+  max-width: 94%;
+  max-height: 70%;
+  overflow: hidden;
+  pointer-events: none;
+  margin: 0;
+  padding: 9px 12px;
+  background: #10281fe8;
+  color: #eeffbd;
+  border-radius: 6px;
+  font:
+    11px/1.45 ui-monospace,
+    monospace;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 660px) {
+  .overlay { padding-top: max(88px, 12dvh); background: radial-gradient(ellipse 92% 30% at 50% 23%, #102f29e6, #14392d8a 58%, transparent 100%); }
+  #message {
+    margin: 8px 0 12px;
+  }
+  #controls { max-width: 38ch; }
+}
+@media (max-height: 460px) {
+  .overlay { padding-top: max(5px, 1.2dvh); }
+  #skip-sketch { width: 102px; margin-bottom: 0; }
+  .intro { max-width: 65vw; }
+  .hud {
+    top: max(6px, env(safe-area-inset-top));
+  }
+  .field-tag strong {
+    font-size: 24px;
+  }
+  h1 {
+    font-size: 40px;
+  }
+  #message {
+    font-size: 14px;
+    margin: 2px 0 3px;
+  }
+  #controls {
+    margin-top: 0;
+  }
+}
